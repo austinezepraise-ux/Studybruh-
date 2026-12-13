@@ -248,7 +248,9 @@ function renderDashboard() {
   })
 );
 }
-
+$("backToDashboard").addEventListener("click", () => {
+  show("dashboardScreen");
+});
 $("editPlan").addEventListener("click", () => {
   setupStage = selectedExam === "WAEC" ? "waec" :
     selectedJambStream ? "jambSubjects" : "jambStream";

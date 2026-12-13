@@ -239,10 +239,14 @@ function renderDashboard() {
   $("avatarButton").textContent = profileName.charAt(0).toUpperCase();
 
   document.querySelectorAll(".world-card").forEach(btn =>
-    btn.addEventListener("click", () =>
-      alert(`${btn.dataset.world} World is part of the next build: short lessons, topic missions and practice challenges are coming in Phase 2.`)
-    )
-  );
+  btn.addEventListener("click", () => {
+    if (btn.dataset.world === "Biology") {
+      show("lessonScreen");
+    } else {
+      alert(`${btn.dataset.world} World is coming soon!`);
+    }
+  })
+);
 }
 
 $("editPlan").addEventListener("click", () => {

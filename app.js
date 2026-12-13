@@ -1,37 +1,267 @@
+// Studybruh subject selection update
+// Keeps the existing dashboard and profile features while adding separate JAMB/WAEC selection.
+
 const subjects = [
-  {name:"English Language",icon:"📖",desc:"Comprehension, grammar & more",colors:["#244d83","#17264d"]},
-  {name:"Mathematics",icon:"➗",desc:"Numbers, logic & problem solving",colors:["#51418b","#242451"]},
-  {name:"Biology",icon:"🧬",desc:"Life, cells & living systems",colors:["#176c68","#153c50"]},
-  {name:"Chemistry",icon:"⚗️",desc:"Atoms, reactions & matter",colors:["#8b4c8e","#45275f"]},
-  {name:"Physics",icon:"⚡",desc:"Energy, motion & the universe",colors:["#245b89","#182d58"]},
-  {name:"Economics",icon:"📈",desc:"Choices, markets & resources",colors:["#80602c","#49351f"]},
-  {name:"Government",icon:"🏛️",desc:"Power, systems & citizenship",colors:["#52618e","#293452"]},
-  {name:"Literature",icon:"✍️",desc:"Texts, poetry & drama",colors:["#8b456b","#4c294e"]}
+  {name:"English Language",icon:"📖",desc:"Comprehension, grammar & communication",stream:"Core",colors:["#244d83","#17264d"]},
+  {name:"Mathematics",icon:"➗",desc:"Numbers, algebra & problem solving",stream:"Science",colors:["#51418b","#242451"]},
+  {name:"Biology",icon:"🧬",desc:"Life, cells & living systems",stream:"Science",colors:["#176c68","#153c50"]},
+  {name:"Chemistry",icon:"⚗️",desc:"Atoms, reactions & matter",stream:"Science",colors:["#8b4c8e","#45275f"]},
+  {name:"Physics",icon:"⚡",desc:"Energy, motion & the universe",stream:"Science",colors:["#245b89","#182d58"]},
+  {name:"Further Mathematics",icon:"📐",desc:"Advanced mathematical concepts",stream:"Science",colors:["#51418b","#242451"]},
+  {name:"Agricultural Science",icon:"🌱",desc:"Crops, animals & farm systems",stream:"Science",colors:["#176c68","#153c50"]},
+  {name:"Computer Studies",icon:"💻",desc:"Computing, data & digital systems",stream:"Science",colors:["#245b89","#182d58"]},
+  {name:"Geography",icon:"🌍",desc:"People, places & the environment",stream:"Science",colors:["#80602c","#49351f"]},
+  {name:"Physical and Health Education",icon:"🏃",desc:"Movement, health & wellbeing",stream:"Science",colors:["#176c68","#153c50"]},
+
+  {name:"Literature in English",icon:"📚",desc:"Prose, poetry & drama",stream:"Arts",colors:["#8b456b","#4c294e"]},
+  {name:"Government",icon:"🏛️",desc:"Politics, power & citizenship",stream:"Arts",colors:["#52618e","#293452"]},
+  {name:"Christian Religious Studies",icon:"✝️",desc:"Biblical themes & teachings",stream:"Arts",colors:["#8b456b","#4c294e"]},
+  {name:"Islamic Religious Studies",icon:"☪️",desc:"Islamic beliefs, history & teachings",stream:"Arts",colors:["#176c68","#153c50"]},
+  {name:"History",icon:"🏺",desc:"Past events, people & societies",stream:"Arts",colors:["#80602c","#49351f"]},
+  {name:"French",icon:"🇫🇷",desc:"French language & communication",stream:"Arts",colors:["#52618e","#293452"]},
+  {name:"Igbo",icon:"🗣️",desc:"Igbo language & literature",stream:"Arts",colors:["#176c68","#153c50"]},
+  {name:"Yoruba",icon:"🗣️",desc:"Yoruba language & literature",stream:"Arts",colors:["#80602c","#49351f"]},
+  {name:"Hausa",icon:"🗣️",desc:"Hausa language & literature",stream:"Arts",colors:["#8b456b","#4c294e"]},
+  {name:"Arabic",icon:"📝",desc:"Arabic language & literature",stream:"Arts",colors:["#176c68","#153c50"]},
+  {name:"Art (Fine Art)",icon:"🖼️",desc:"Visual art, design & creative expression",stream:"Arts",colors:["#8b456b","#4c294e"]},
+  {name:"Music",icon:"🎵",desc:"Music theory & practice",stream:"Arts",colors:["#8b456b","#4c294e"]},
+  {name:"Visual Arts",icon:"🎨",desc:"Art, design & visual expression",stream:"Arts",colors:["#8b456b","#4c294e"]},
+
+  {name:"Economics",icon:"📈",desc:"Choices, markets & resources",stream:"Commercial",colors:["#80602c","#49351f"]},
+  {name:"Commerce",icon:"🛍️",desc:"Trade, business & distribution",stream:"Commercial",colors:["#80602c","#49351f"]},
+  {name:"Financial Accounting",icon:"🧾",desc:"Recording & interpreting accounts",stream:"Commercial",colors:["#52618e","#293452"]},
+  {name:"Principles of Accounts",icon:"📒",desc:"Accounting concepts & records",stream:"Commercial",colors:["#52618e","#293452"]},
+  {name:"Business Studies",icon:"💼",desc:"Business, enterprise & management",stream:"Commercial",colors:["#80602c","#49351f"]},
+  {name:"Marketing",icon:"📣",desc:"Markets, customers & promotion",stream:"Commercial",colors:["#8b4c8e","#45275f"]},
+  {name:"Office Practice",icon:"🗂️",desc:"Office procedures & administration",stream:"Commercial",colors:["#52618e","#293452"]},
+  {name:"Insurance",icon:"🛡️",desc:"Risk, protection & insurance principles",stream:"Commercial",colors:["#245b89","#182d58"]},
+  {name:"Data Processing",icon:"🖥️",desc:"Information, data & technology",stream:"Commercial",colors:["#245b89","#182d58"]},
+
+  {name:"Civic Education",icon:"🤝",desc:"Rights, duties & responsible citizenship",stream:"Core",colors:["#52618e","#293452"]},
+  {name:"Home Economics",icon:"🏠",desc:"Family, home & resource management",stream:"Core",colors:["#8b456b","#4c294e"]},
+  {name:"Home Management",icon:"🏡",desc:"Family, home & resource management",stream:"Core",colors:["#8b456b","#4c294e"]},
+  {name:"Food and Nutrition",icon:"🥗",desc:"Food, nutrients & healthy living",stream:"Core",colors:["#176c68","#153c50"]}
 ];
-const examSubjects = {JAMB:["English Language","Biology","Chemistry","Physics"],WAEC:subjects.map(s=>s.name),Both:subjects.map(s=>s.name)};
+
+const streams = ["Science", "Arts", "Commercial"];
+// JAMB selector uses the approved UTME subject catalogue, grouped into broad
+// study streams for convenience. These streams do NOT determine admission eligibility.
+const jambStreamSubjects = {
+  Science: [
+    "Agricultural Science", "Biology", "Chemistry", "Computer Studies",
+    "Geography", "Mathematics", "Physical and Health Education", "Physics",
+    "Home Economics"
+  ],
+  Arts: [
+    "Arabic", "Art (Fine Art)", "Christian Religious Studies", "French",
+    "Government", "Hausa", "History", "Igbo", "Islamic Religious Studies",
+    "Literature in English", "Music", "Yoruba"
+  ],
+  Commercial: [
+    "Commerce", "Economics", "Principles of Accounts"
+  ]
+};
+
 let selectedExam = "JAMB";
-let selectedSubjects = [];
+let selectedJambStream = "";
+let selectedJambSubjects = [];
+let selectedWaecSubjects = [];
+let setupStage = "jambStream";
 let profileName = "New Explorer";
 let xp = 0;
+
 const $ = id => document.getElementById(id);
-function show(id){["welcomeScreen","setupScreen","dashboardScreen"].forEach(s=>$(s).classList.toggle("hidden",s!==id));}
-document.querySelectorAll(".exam-card").forEach(btn=>btn.addEventListener("click",()=>{selectedExam=btn.dataset.exam;selectedSubjects=[];renderSubjects();show("setupScreen");}));
-function renderSubjects(){
-  $("subjectTitle").textContent=selectedExam==="Both"?"Choose your study subjects":"Select your subjects";
-  $("subjectGrid").innerHTML=examSubjects[selectedExam].map(name=>{const item=subjects.find(s=>s.name===name);return `<button class="subject-option ${selectedSubjects.includes(name)?"selected":""}" data-subject="${name}"><span class="subject-emoji">${item?.icon||"📚"}</span><span><b>${name}</b><small>${item?.desc||"Your learning world"}</small></span><span class="check">✓</span></button>`}).join("");
-  $("subjectCount").textContent=`${selectedSubjects.length} selected`;
-  $("startAdventure").disabled=selectedSubjects.length===0;
-  document.querySelectorAll(".subject-option").forEach(btn=>btn.addEventListener("click",()=>{const n=btn.dataset.subject;selectedSubjects=selectedSubjects.includes(n)?selectedSubjects.filter(x=>x!==n):[...selectedSubjects,n];renderSubjects();}));
+function show(id) {
+  ["welcomeScreen", "setupScreen", "dashboardScreen"].forEach(s =>
+    $(s).classList.toggle("hidden", s !== id)
+  );
 }
-$("backToWelcome").addEventListener("click",()=>show("welcomeScreen"));
-$("startAdventure").addEventListener("click",()=>{renderDashboard();show("dashboardScreen");});
-function renderDashboard(){
-  $("examValue").textContent=selectedExam;$("xpValue").textContent=xp;$("worldCount").textContent=`${selectedSubjects.length} WORLDS`;
-  $("worldGrid").innerHTML=selectedSubjects.map(name=>{const s=subjects.find(x=>x.name===name)||{icon:"📚",desc:"Your learning world",colors:["#35517c","#1b2a4d"]};return `<button class="world-card" style="--world-a:${s.colors[0]};--world-b:${s.colors[1]}" data-world="${name}"><span class="world-emoji">${s.icon}</span><h3>${name}</h3><p>${s.desc}</p><span class="world-open">↗</span></button>`}).join("");
-  $("playerName").textContent=profileName;$("profileAvatar").textContent=profileName.charAt(0).toUpperCase();$("avatarButton").textContent=profileName.charAt(0).toUpperCase();
-  document.querySelectorAll(".world-card").forEach(btn=>btn.addEventListener("click",()=>alert(`${btn.dataset.world} World is part of the next build: short lessons, topic missions and practice challenges are coming in Phase 2.`)));
+
+document.querySelectorAll(".exam-card").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedExam = btn.dataset.exam;
+    selectedJambStream = "";
+    selectedJambSubjects = [];
+    selectedWaecSubjects = [];
+    setupStage = selectedExam === "WAEC" ? "waec" : "jambStream";
+    renderSubjects();
+    show("setupScreen");
+  });
+});
+
+function subjectButton(name, selected, description, icon, onClick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = `subject-option ${selected ? "selected" : ""}`;
+  button.innerHTML = `<span class="subject-emoji">${icon || "📚"}</span>
+    <span><b>${name}</b><small>${description || "Your learning world"}</small></span>
+    <span class="check">✓</span>`;
+  button.addEventListener("click", onClick);
+  return button;
 }
-$("editPlan").addEventListener("click",()=>{renderSubjects();show("setupScreen");});
-$("avatarButton").addEventListener("click",()=>{$("nameInput").value=profileName==="New Explorer"?"":profileName;$("profileModal").classList.remove("hidden");});
-$("closeProfile").addEventListener("click",()=>$("profileModal").classList.add("hidden"));
-$("saveProfile").addEventListener("click",()=>{profileName=$("nameInput").value.trim()||"New Explorer";$("profileModal").classList.add("hidden");if(!$("dashboardScreen").classList.contains("hidden"))renderDashboard();});
+
+function updateSetupControls(countText, buttonText, disabled) {
+  $("subjectCount").textContent = countText;
+  $("startAdventure").disabled = disabled;
+  $("startAdventure").innerHTML = `${buttonText} <span>→</span>`;
+}
+
+function renderSubjects() {
+  const grid = $("subjectGrid");
+  grid.innerHTML = "";
+
+  if (setupStage === "jambStream") {
+    $("subjectTitle").textContent = "Choose your JAMB stream";
+    const note = document.createElement("p");
+    note.className = "helper";
+    note.textContent = "Choose ONE stream. English Language is included automatically, then you will choose three more subjects.";
+    grid.appendChild(note);
+
+    streams.forEach(stream => {
+      const btn = subjectButton(
+        stream,
+        selectedJambStream === stream,
+        stream === "Science" ? "Explore science and technology subjects" :
+        stream === "Arts" ? "Explore languages, humanities and creative subjects" :
+        "Explore business, trade and finance subjects",
+        stream === "Science" ? "🔬" : stream === "Arts" ? "🎭" : "💼",
+        () => {
+          selectedJambStream = stream;
+          selectedJambSubjects = [];
+          setupStage = "jambSubjects";
+          renderSubjects();
+        }
+      );
+      grid.appendChild(btn);
+    });
+    updateSetupControls("Choose one stream", "CONTINUE", true);
+    return;
+  }
+
+  if (setupStage === "jambSubjects") {
+    $("subjectTitle").textContent = `Choose 3 ${selectedJambStream} subjects`;
+    const note = document.createElement("p");
+    note.className = "helper";
+    note.textContent = "English Language is already included. Select exactly three subjects from your chosen stream.";
+    grid.appendChild(note);
+
+    jambStreamSubjects[selectedJambStream].forEach(name => {
+      const item = subjects.find(s => s.name === name);
+      const selected = selectedJambSubjects.includes(name);
+      const btn = subjectButton(name, selected, item.desc, item.icon, () => {
+        if (selectedJambSubjects.includes(name)) {
+          selectedJambSubjects = selectedJambSubjects.filter(x => x !== name);
+        } else if (selectedJambSubjects.length < 3) {
+          selectedJambSubjects.push(name);
+        }
+        renderSubjects();
+      });
+      grid.appendChild(btn);
+    });
+    const total = selectedJambSubjects.length;
+    const nextText = selectedExam === "Both" ? "CONTINUE TO WAEC" : "ENTER STUDYBRUH";
+    updateSetupControls(`${total}/3 chosen + English`, nextText, total !== 3);
+    return;
+  }
+
+  if (setupStage === "waec") {
+    $("subjectTitle").textContent = "Choose your WAEC subjects";
+    const note = document.createElement("p");
+    note.className = "helper";
+    note.textContent = "Choose as many subjects as you study across all groups. There is no four-subject limit here.";
+    grid.appendChild(note);
+
+    const groups = ["Core", "Science", "Arts", "Commercial"];
+    groups.forEach(group => {
+      const heading = document.createElement("h3");
+      heading.className = "subject-group-heading";
+      heading.textContent = group === "Core" ? "Core subjects" : `${group} subjects`;
+      heading.style.cssText = "grid-column:1/-1;margin:14px 0 2px;color:#aebcf5;font-size:0.9rem;";
+      grid.appendChild(heading);
+
+      subjects.filter(s => s.stream === group).forEach(item => {
+        const selected = selectedWaecSubjects.includes(item.name);
+        const btn = subjectButton(item.name, selected, item.desc, item.icon, () => {
+          selectedWaecSubjects = selected
+            ? selectedWaecSubjects.filter(x => x !== item.name)
+            : [...selectedWaecSubjects, item.name];
+          renderSubjects();
+        });
+        grid.appendChild(btn);
+      });
+    });
+    updateSetupControls(`${selectedWaecSubjects.length} selected`, "ENTER STUDYBRUH", selectedWaecSubjects.length === 0);
+  }
+}
+
+$("backToWelcome").addEventListener("click", () => show("welcomeScreen"));
+
+$("startAdventure").addEventListener("click", () => {
+  if (setupStage === "jambSubjects" && selectedJambSubjects.length === 3) {
+    if (selectedExam === "Both") {
+      setupStage = "waec";
+      renderSubjects();
+      return;
+    }
+    renderDashboard();
+    show("dashboardScreen");
+    return;
+  }
+
+  if (setupStage === "waec" && selectedWaecSubjects.length > 0) {
+    renderDashboard();
+    show("dashboardScreen");
+  }
+});
+
+function getSelectedSubjects() {
+  const jamb = selectedExam === "WAEC" ? [] : ["English Language", ...selectedJambSubjects];
+  const waec = selectedExam === "JAMB" ? [] : selectedWaecSubjects;
+  return [...new Set([...jamb, ...waec])];
+}
+
+function renderDashboard() {
+  const selectedSubjects = getSelectedSubjects();
+  $("examValue").textContent = selectedExam;
+  $("xpValue").textContent = xp;
+  $("worldCount").textContent = `${selectedSubjects.length} WORLDS`;
+  $("worldGrid").innerHTML = selectedSubjects.map(name => {
+    const s = subjects.find(x => x.name === name) || {
+      icon: "📚", desc: "Your learning world", colors: ["#35517c", "#1b2a4d"]
+    };
+    return `<button class="world-card" style="--world-a:${s.colors[0]};--world-b:${s.colors[1]}" data-world="${name}">
+      <span class="world-emoji">${s.icon}</span><h3>${name}</h3><p>${s.desc}</p><span class="world-open">↗</span>
+    </button>`;
+  }).join("");
+
+  $("playerName").textContent = profileName;
+  $("profileAvatar").textContent = profileName.charAt(0).toUpperCase();
+  $("avatarButton").textContent = profileName.charAt(0).toUpperCase();
+
+  document.querySelectorAll(".world-card").forEach(btn =>
+    btn.addEventListener("click", () =>
+      alert(`${btn.dataset.world} World is part of the next build: short lessons, topic missions and practice challenges are coming in Phase 2.`)
+    )
+  );
+}
+
+$("editPlan").addEventListener("click", () => {
+  setupStage = selectedExam === "WAEC" ? "waec" :
+    selectedJambStream ? "jambSubjects" : "jambStream";
+  renderSubjects();
+  show("setupScreen");
+});
+
+$("avatarButton").addEventListener("click", () => {
+  $("nameInput").value = profileName === "New Explorer" ? "" : profileName;
+  $("profileModal").classList.remove("hidden");
+});
+$("closeProfile").addEventListener("click", () => $("profileModal").classList.add("hidden"));
+$("saveProfile").addEventListener("click", () => {
+  profileName = $("nameInput").value.trim() || "New Explorer";
+  $("profileModal").classList.add("hidden");
+  if (!$("dashboardScreen").classList.contains("hidden")) renderDashboard();
+});
+
+// Stream selection is a planning aid, not an official admission eligibility checker.
+// Students should verify subject combinations using current JAMB IBASS and institution requirements.

@@ -1,94 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Studybruh | Study Smarter</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #17243b;
-    }
-
-    header {
-      background: #101f3d;
-      color: white;
-      padding: 25px;
-      text-align: center;
-    }
-
-    header h1 { margin: 0; font-size: 32px; }
-    header p { color: #b9c9d9; }
-
-    main {
-      max-width: 650px;
-      margin: 35px auto;
-      padding: 20px;
-    }
-
-    .welcome { margin-bottom: 25px; }
-    .welcome h2 { font-size: 27px; }
-
-    .welcome p { color: #667085; }
-
-    .exam-card {
-      background: white;
-      padding: 22px;
-      border-radius: 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 15px #17243b12;
-    }
-
-    button {
-      background: #20b486;
-      color: white;
-      border: none;
-      padding: 14px;
-      border-radius: 9px;
-      font-size: 16px;
-      font-weight: bold;
-      width: 100%;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d24" />
+  <title>Studybruh — Learn. Play. Level Up.</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-  <header>
-    <h1>Studybruh</h1>
-    <p>Study smarter. Grow further.</p>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Studybruh home"><span class="brand-mark">S</span><span>study<span class="brand-accent">bruh</span><small>LEARN • PLAY • LEVEL UP</small></span></a>
+    <div class="top-actions"><span class="online-pill"><i></i> YOUR LEARNING WORLD</span><button class="avatar-mini" id="avatarButton" aria-label="Edit profile">A</button></div>
   </header>
 
   <main>
-    <section class="welcome">
-      <h2>Your learning journey starts here.</h2>
-      <p>Prepare confidently for your next examination.</p>
+    <section id="welcomeScreen" class="screen welcome-screen">
+      <div class="welcome-copy">
+        <span class="eyebrow">YOUR NEXT LEVEL STARTS HERE</span>
+        <h1>School prep,<br/><span>reimagined.</span></h1>
+        <p>Turn your JAMB and WAEC preparation into a learning adventure. Build your skills, complete missions and level up.</p>
+        <div class="feature-pills"><span>✦ Short, powerful lessons</span><span>✦ Game-inspired practice</span><span>✦ Real exam preparation</span></div>
+      </div>
+      <div class="welcome-panel glass">
+        <div class="portal-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="portal">S<span>+</span></div><div class="float-chip chip-a">+50 XP</div><div class="float-chip chip-b">LEVEL 01</div></div>
+        <h2>Choose your mission</h2>
+        <p class="muted">Which examination are you preparing for?</p>
+        <div class="exam-options">
+          <button class="exam-card" data-exam="JAMB"><span class="exam-icon">🎯</span><span><b>JAMB</b><small>UTME preparation</small></span><span class="arrow">↗</span></button>
+          <button class="exam-card" data-exam="WAEC"><span class="exam-icon">📘</span><span><b>WAEC</b><small>WASSCE preparation</small></span><span class="arrow">↗</span></button>
+          <button class="exam-card" data-exam="Both"><span class="exam-icon">🚀</span><span><b>Both</b><small>Prepare for both exams</small></span><span class="arrow">↗</span></button>
+        </div>
+      </div>
     </section>
 
-    <section class="exam-card">
-      <h3>JAMB Preparation</h3>
-      <p>Learn topics, practise questions and track your progress.</p>
-      <button onclick="alert('Welcome to JAMB preparation!')">
-        Start JAMB Preparation
-      </button>
+    <section id="setupScreen" class="screen setup-screen hidden">
+      <button class="back-link" id="backToWelcome">← Back</button>
+      <div class="section-heading"><span class="eyebrow">MISSION SETUP</span><h1>Build your <span>loadout.</span></h1><p class="muted">Choose the subjects you want on your learning map.</p></div>
+      <div class="setup-layout">
+        <div class="subject-panel glass">
+          <div class="panel-top"><h2 id="subjectTitle">Select your subjects</h2><span id="subjectCount" class="count">0 selected</span></div>
+          <div id="subjectGrid" class="subject-grid"></div>
+          <p class="helper">You can change your subjects later from your profile.</p>
+          <button id="startAdventure" class="primary-button" disabled>ENTER STUDYBRUH <span>→</span></button>
+        </div>
+        <aside class="setup-aside glass"><div class="mini-planet">🌌</div><h3>Your adventure.<br/>Your pace.</h3><p>Every subject is a world. Every topic is a new level to master.</p><div class="aside-stat"><span>01</span> Choose subjects</div><div class="aside-stat"><span>02</span> Explore lessons</div><div class="aside-stat"><span>03</span> Earn XP</div></aside>
+      </div>
     </section>
 
-    <section class="exam-card">
-      <h3>WAEC Preparation</h3>
-      <p>Build your knowledge and prepare for your WAEC exams.</p>
-      <button onclick="alert('Welcome to WAEC preparation!')">
-        Start WAEC Preparation
-      </button>
+    <section id="dashboardScreen" class="screen dashboard-screen hidden">
+      <div class="dashboard-heading"><div><span class="eyebrow">WELCOME TO YOUR LEARNING WORLD</span><h1>Ready to <span>level up?</span></h1><p class="muted">Your next achievement is one mission away.</p></div><button class="outline-button" id="editPlan">⚙ Edit learning plan</button></div>
+      <div class="stats-row">
+        <div class="stat-card glass"><span class="stat-icon">⚡</span><div><small>TOTAL XP</small><b id="xpValue">0</b></div><span class="stat-note">Keep earning</span></div>
+        <div class="stat-card glass"><span class="stat-icon">🔥</span><div><small>DAY STREAK</small><b>1</b></div><span class="stat-note">Start your streak</span></div>
+        <div class="stat-card glass"><span class="stat-icon">🪐</span><div><small>YOUR EXAM</small><b id="examValue">JAMB</b></div><span class="stat-note">Your mission</span></div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="main-column">
+          <div class="world-header"><div><span class="eyebrow">CHOOSE YOUR DESTINATION</span><h2>Subject worlds</h2></div><span class="world-count" id="worldCount">0 WORLDS</span></div>
+          <div id="worldGrid" class="world-grid"></div>
+          <div class="mission-card glass"><div class="mission-symbol">🏁</div><div class="mission-copy"><span class="eyebrow">YOUR FIRST DAILY MISSION</span><h3>Make your first move</h3><p>Open a subject world and complete a quick learning activity.</p></div><span class="mission-reward">+20 XP</span></div>
+        </div>
+        <aside class="side-column">
+          <div class="profile-card glass"><div class="profile-top"><div class="avatar-large" id="profileAvatar">A</div><div><small>PLAYER PROFILE</small><h3 id="playerName">New Explorer</h3><span class="level-label">LEVEL 01 • ROOKIE</span></div></div><div class="xp-line"><span>LEVEL PROGRESS</span><b>0 / 100 XP</b></div><div class="progress-track"><i></i></div><p class="muted tiny">Earn XP by learning and practising.</p></div>
+          <div class="quick-card glass"><span class="eyebrow">COMING INTO YOUR WORLD</span><h3>More adventures ahead</h3><ul><li>🎮 Topic boss battles</li><li>🏆 Achievements & rewards</li><li>🧑‍🚀 Avatar customisation</li><li>⚔️ Friendly competitions</li></ul><span class="coming-tag">NEXT UPDATES</span></div>
+        </aside>
+      </div>
+      <footer>STUDYBRUH <span>•</span> LEARN WITH PURPOSE. LEVEL UP WITH CONFIDENCE.</footer>
+    </section>
+
+    <section id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <div class="modal-card glass"><button class="modal-close" id="closeProfile">×</button><span class="eyebrow">PLAYER SETTINGS</span><h2 id="profileTitle">Your profile</h2><label for="nameInput">What should we call you?</label><input id="nameInput" maxlength="22" placeholder="Enter your player name"/><button class="primary-button" id="saveProfile">SAVE PROFILE</button></div>
     </section>
   </main>
-
-  <footer style="text-align:center;padding:25px;color:#7b8798">
-    © 2026 Studybruh. Learn. Practise. Improve.
-  </footer>
+  <script src="app.js"></script>
 </body>
 </html>
-

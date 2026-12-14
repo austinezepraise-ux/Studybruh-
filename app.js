@@ -58,10 +58,15 @@ const jambStreamSubjects = {
     "Government", "Hausa", "History", "Igbo", "Islamic Religious Studies",
     "Literature in English", "Music", "Yoruba"
   ],
-  Commercial: [
-    "Commerce", "Economics", "Principles of Accounts"
-  ]
-};
+ Commercial: [
+  "Commerce",
+  "Economics",
+  "Principles of Accounts",
+  "Government",
+  "Mathematics",
+  "Business Studies",
+  "Marketing"
+] 
 
 let selectedExam = "JAMB";
 let selectedJambStream = "";

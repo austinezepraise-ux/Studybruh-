@@ -36,7 +36,8 @@ const subjects = [
   {name:"Office Practice",icon:"🗂️",desc:"Office procedures & administration",stream:"Commercial",colors:["#52618e","#293452"]},
   {name:"Insurance",icon:"🛡️",desc:"Risk, protection & insurance principles",stream:"Commercial",colors:["#245b89","#182d58"]},
   {name:"Data Processing",icon:"🖥️",desc:"Information, data & technology",stream:"Commercial",colors:["#245b89","#182d58"]},
-
+{name:"Government",icon:"🏛️",desc:"Government, politics & public administration",stream:"Commercial",colors:["#52618e","#293452"]},
+{name:"Mathematics",icon:"📐",desc:"Numbers, calculations & problem solving",stream:"Commercial",colors:["#245b89","#182d58"]},
   {name:"Civic Education",icon:"🤝",desc:"Rights, duties & responsible citizenship",stream:"Core",colors:["#52618e","#293452"]},
   {name:"Home Economics",icon:"🏠",desc:"Family, home & resource management",stream:"Core",colors:["#8b456b","#4c294e"]},
   {name:"Home Management",icon:"🏡",desc:"Family, home & resource management",stream:"Core",colors:["#8b456b","#4c294e"]},

@@ -384,6 +384,7 @@ function loadLifeQuestQuestion() {
         $("answerFeedback").textContent =
           `Not quite. Correct answer: ${q.answer}`;
       }
+
 $("nextQuestion").addEventListener("click", () => {
   currentQuestion++;
 
@@ -392,7 +393,7 @@ $("nextQuestion").addEventListener("click", () => {
   } else {
     $("questionNumber").textContent = "QUEST COMPLETE!";
     $("questionText").textContent =
-      `You scored ${questScore} out of 5!`;
+      `You scored ${questScore} out of ${lifeQuestQuestions.length}!`;
 
     $("answerOptions").innerHTML = "";
     $("answerFeedback").textContent =
@@ -402,6 +403,7 @@ $("nextQuestion").addEventListener("click", () => {
     $("nextQuestion").classList.add("hidden");
   }
 });
+
       $("answerFeedback").textContent +=
         "\n" + q.explanation;
 

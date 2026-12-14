@@ -260,6 +260,9 @@ function renderDashboard() {
 $("backToDashboard").addEventListener("click", () => {
   show("dashboardScreen");
 });
+$("backToTopics").addEventListener("click", () => {
+  show("lessonScreen");
+});
 document.querySelectorAll("[data-topic]").forEach(btn => {
   btn.addEventListener("click", () => {
     if (btn.dataset.topic === "living") {

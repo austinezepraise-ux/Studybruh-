@@ -311,5 +311,42 @@ $("saveProfile").addEventListener("click", () => {
   if (!$("dashboardScreen").classList.contains("hidden")) renderDashboard();
 });
 
+const lifeQuestQuestions = [
+  {
+    question: "Which life process releases energy from food?",
+    options: ["Nutrition", "Respiration", "Growth", "Excretion"],
+    answer: "Respiration",
+    explanation: "Respiration releases energy from food."
+  },
+  {
+    question: "Which characteristic helps organisms respond to changes?",
+    options: ["Sensitivity", "Reproduction", "Growth", "Nutrition"],
+    answer: "Sensitivity",
+    explanation: "Sensitivity is the ability to detect and respond to stimuli."
+  },
+  {
+    question: "What does excretion remove?",
+    options: ["Oxygen", "Food", "Metabolic waste", "Sunlight"],
+    answer: "Metabolic waste",
+    explanation: "Excretion removes waste products made by the body."
+  },
+  {
+    question: "Which process involves a permanent increase in size and dry mass?",
+    options: ["Movement", "Growth", "Respiration", "Sensitivity"],
+    answer: "Growth",
+    explanation: "Growth is a permanent increase in size and dry mass."
+  },
+  {
+    question: "Which mnemonic represents the seven characteristics of life?",
+    options: ["BODMAS", "MRS GREN", "DNA", "SMART"],
+    answer: "MRS GREN",
+    explanation: "MRS GREN stands for Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion and Nutrition."
+  }
+];
+
+let currentQuestion = 0;
+let questScore = 0;
+let questionAnswered = false;
+
 // Stream selection is a planning aid, not an official admission eligibility checker.
 // Students should verify subject combinations using current JAMB IBASS and institution requirements.

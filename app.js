@@ -347,6 +347,55 @@ const lifeQuestQuestions = [
 let currentQuestion = 0;
 let questScore = 0;
 let questionAnswered = false;
+function loadLifeQuestQuestion() {
+  const q = lifeQuestQuestions[currentQuestion];
 
+  questionAnswered = false;
+
+  $("questionNumber").textContent =
+    `QUESTION ${currentQuestion + 1} OF 5`;
+
+  $("questionText").textContent = q.question;
+
+  $("questionProgress").style.width =
+    `${(currentQuestion / 5) * 100}%`;
+
+  $("answerFeedback").textContent = "";
+  $("nextQuestion").classList.add("hidden");
+
+  $("answerOptions").innerHTML = "";
+
+  q.options.forEach(option => {
+    const button = document.createElement("button");
+
+    button.className = "primary-button";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      if (questionAnswered) return;
+
+      questionAnswered = true;
+
+      if (option === q.answer) {
+        questScore += 1;
+        $("answerFeedback").textContent =
+          "Correct! +20 XP ⭐";
+      } else {
+        $("answerFeedback").textContent =
+          `Not quite. Correct answer: ${q.answer}`;
+      }
+
+      $("answerFeedback").textContent +=
+        "\n" + q.explanation;
+
+      $("questionProgress").style.width =
+        `${((currentQuestion + 1) / 5) * 100}%`;
+
+      $("nextQuestion").classList.remove("hidden");
+    });
+
+    $("answerOptions").appendChild(button);
+  });
+}
 // Stream selection is a planning aid, not an official admission eligibility checker.
 // Students should verify subject combinations using current JAMB IBASS and institution requirements.

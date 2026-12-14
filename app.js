@@ -247,7 +247,7 @@ function renderDashboard() {
   $("profileAvatar").textContent = profileName.charAt(0).toUpperCase();
   $("avatarButton").textContent = profileName.charAt(0).toUpperCase();
 
-  document.querySelectorAll(".world-card").forEach(btn =>
+  document.querySelectorAll("#worldGrid .world-card").forEach(btn =>
   btn.addEventListener("click", () => {
     if (btn.dataset.world === "Biology") {
       show("lessonScreen");
@@ -259,6 +259,15 @@ function renderDashboard() {
 }
 $("backToDashboard").addEventListener("click", () => {
   show("dashboardScreen");
+});
+document.querySelectorAll("[data-topic]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (btn.dataset.topic === "living") {
+      alert("Your first Biology lesson is coming next!");
+    } else {
+      alert("This Biology topic is coming soon!");
+    }
+  });
 });
 $("editPlan").addEventListener("click", () => {
   setupStage = selectedExam === "WAEC" ? "waec" :

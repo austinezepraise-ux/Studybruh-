@@ -263,9 +263,9 @@ $("backToDashboard").addEventListener("click", () => {
 document.querySelectorAll("[data-topic]").forEach(btn => {
   btn.addEventListener("click", () => {
     if (btn.dataset.topic === "living") {
-      alert("Your first Biology lesson is coming next!");
-    } else {
-      alert("This Biology topic is coming soon!");
+  show("topicScreen");
+} else {
+  alert("This Biology topic is coming soon!");
     }
   });
 });

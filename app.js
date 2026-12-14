@@ -279,9 +279,10 @@ $("backToLesson").addEventListener("click", () => {
   show("topicScreen");
 });
 $("startMission").addEventListener("click", () => {
-  show("challengeScreen");
-});
 $("startMission").addEventListener("click", () => {
+  currentQuestion = 0;
+  questScore = 0;
+  loadLifeQuestQuestion();
   show("challengeScreen");
 });
 document.querySelectorAll("[data-topic]").forEach(btn => {

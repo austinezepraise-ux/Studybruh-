@@ -384,7 +384,24 @@ function loadLifeQuestQuestion() {
         $("answerFeedback").textContent =
           `Not quite. Correct answer: ${q.answer}`;
       }
+$("nextQuestion").addEventListener("click", () => {
+  currentQuestion++;
 
+  if (currentQuestion < lifeQuestQuestions.length) {
+    loadLifeQuestQuestion();
+  } else {
+    $("questionNumber").textContent = "QUEST COMPLETE!";
+    $("questionText").textContent =
+      `You scored ${questScore} out of 5!`;
+
+    $("answerOptions").innerHTML = "";
+    $("answerFeedback").textContent =
+      `You earned ${questScore * 20} XP! 🏆`;
+
+    $("questionProgress").style.width = "100%";
+    $("nextQuestion").classList.add("hidden");
+  }
+});
       $("answerFeedback").textContent +=
         "\n" + q.explanation;
 

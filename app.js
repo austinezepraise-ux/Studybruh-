@@ -279,7 +279,6 @@ $("backToLesson").addEventListener("click", () => {
   show("topicScreen");
 });
 $("startMission").addEventListener("click", () => {
-$("startMission").addEventListener("click", () => {
   currentQuestion = 0;
   questScore = 0;
   loadLifeQuestQuestion();

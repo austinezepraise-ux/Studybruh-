@@ -47,6 +47,7 @@ const subjects = [
 const streams = ["Science", "Arts", "Commercial"];
 // JAMB selector uses the approved UTME subject catalogue, grouped into broad
 // study streams for convenience. These streams do NOT determine admission eligibility.
+
 const jambStreamSubjects = {
   Science: [
     "Agricultural Science", "Biology", "Chemistry", "Computer Studies",
@@ -58,15 +59,17 @@ const jambStreamSubjects = {
     "Government", "Hausa", "History", "Igbo", "Islamic Religious Studies",
     "Literature in English", "Music", "Yoruba"
   ],
- Commercial: [
-  "Commerce",
-  "Economics",
-  "Principles of Accounts",
-  "Government",
-  "Mathematics",
-  "Business Studies",
-  "Marketing"
-] 
+  Commercial: [
+    "Commerce",
+    "Economics",
+    "Principles of Accounts",
+    "Government",
+    "Mathematics",
+    "Business Studies",
+    "Marketing"
+  ]
+};
+
 
 let selectedExam = "JAMB";
 let selectedJambStream = "";

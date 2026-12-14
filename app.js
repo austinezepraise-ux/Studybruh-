@@ -81,7 +81,7 @@ let xp = 0;
 
 const $ = id => document.getElementById(id);
 function show(id) {
-  ["welcomeScreen", "setupScreen", "dashboardScreen", "lessonScreen", "topicScreen"].forEach(s =>
+  ["welcomeScreen", "setupScreen", "dashboardScreen", "lessonScreen", "topicScreen", "missionScreen"].forEach(s =>
     $(s).classList.toggle("hidden", s !== id)
   );
 }

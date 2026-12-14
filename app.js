@@ -281,6 +281,9 @@ $("backToLesson").addEventListener("click", () => {
 $("startMission").addEventListener("click", () => {
   show("challengeScreen");
 });
+$("startMission").addEventListener("click", () => {
+  show("challengeScreen");
+});
 document.querySelectorAll("[data-topic]").forEach(btn => {
   btn.addEventListener("click", () => {
     if (btn.dataset.topic === "living") {

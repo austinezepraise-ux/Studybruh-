@@ -347,22 +347,23 @@ const lifeQuestQuestions = [
 let currentQuestion = 0;
 let questScore = 0;
 let questionAnswered = false;
+ loadLfunctionifeQuestQuestion() {
+ 
 function loadLifeQuestQuestion() {
   const q = lifeQuestQuestions[currentQuestion];
 
   questionAnswered = false;
 
   $("questionNumber").textContent =
-    `QUESTION ${currentQuestion + 1} OF 5`;
+    `QUESTION ${currentQuestion + 1} OF ${lifeQuestQuestions.length}`;
 
   $("questionText").textContent = q.question;
 
   $("questionProgress").style.width =
-    `${(currentQuestion / 5) * 100}%`;
+    `${(currentQuestion / lifeQuestQuestions.length) * 100}%`;
 
   $("answerFeedback").textContent = "";
   $("nextQuestion").classList.add("hidden");
-
   $("answerOptions").innerHTML = "";
 
   q.options.forEach(option => {
@@ -378,12 +379,44 @@ function loadLifeQuestQuestion() {
 
       if (option === q.answer) {
         questScore += 1;
-        $("answerFeedback").textContent =
-          "Correct! +20 XP ⭐";
+        $("answerFeedback").textContent = "Correct! +20 XP ⭐";
       } else {
         $("answerFeedback").textContent =
           `Not quite. Correct answer: ${q.answer}`;
       }
+
+      $("answerFeedback").textContent +=
+        "\n" + q.explanation;
+
+      $("questionProgress").style.width =
+        `${((currentQuestion + 1) / lifeQuestQuestions.length) * 100}%`;
+
+      $("nextQuestion").classList.remove("hidden");
+    });
+
+    $("answerOptions").appendChild(button);
+  });
+}
+
+$("nextQuestion").addEventListener("click", () => {
+  currentQuestion++;
+
+  if (currentQuestion < lifeQuestQuestions.length) {
+    loadLifeQuestQuestion();
+  } else {
+    $("questionNumber").textContent = "QUEST COMPLETE!";
+    $("questionText").textContent =
+      `You scored ${questScore} out of ${lifeQuestQuestions.length}!`;
+
+    $("answerOptions").innerHTML = "";
+    $("answerFeedback").textContent =
+      `You earned ${questScore * 20} XP! 🏆`;
+
+    $("questionProgress").style.width = "100%";
+    $("nextQuestion").classList.add("hidden");
+  }
+});
+
 
 $("nextQuestion").addEventListener("click", () => {
   currentQuestion++;

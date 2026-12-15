@@ -163,7 +163,12 @@ function renderSubjects() {
     grid.appendChild(note);
 
     jambStreamSubjects[selectedJambStream].forEach(name => {
-      const item = subjects.find(s => s.name === name);
+       const item = subjects.find(s => s.name === name) || {
+  name: name,
+  icon: "📚",
+  desc: "JAMB preparation subject",
+  colors: ["#35517c", "#1b2a4d"]
+};
       const selected = selectedJambSubjects.includes(name);
       const btn = subjectButton(name, selected, item.desc, item.icon, () => {
         if (selectedJambSubjects.includes(name)) {

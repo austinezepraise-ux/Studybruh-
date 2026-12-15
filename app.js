@@ -423,36 +423,6 @@ $("nextQuestion").addEventListener("click", () => {
 });
 
 
-$("nextQuestion").addEventListener("click", () => {
-  currentQuestion++;
 
-  if (currentQuestion < lifeQuestQuestions.length) {
-    loadLifeQuestQuestion();
-  } else {
-    $("questionNumber").textContent = "QUEST COMPLETE!";
-    $("questionText").textContent =
-      `You scored ${questScore} out of ${lifeQuestQuestions.length}!`;
-
-    $("answerOptions").innerHTML = "";
-    $("answerFeedback").textContent =
-      `You earned ${questScore * 20} XP! 🏆`;
-
-    $("questionProgress").style.width = "100%";
-    $("nextQuestion").classList.add("hidden");
-  }
-});
-
-      $("answerFeedback").textContent +=
-        "\n" + q.explanation;
-
-      $("questionProgress").style.width =
-        `${((currentQuestion + 1) / 5) * 100}%`;
-
-      $("nextQuestion").classList.remove("hidden");
-    });
-
-    $("answerOptions").appendChild(button);
-  });
-}
 // Stream selection is a planning aid, not an official admission eligibility checker.
 // Students should verify subject combinations using current JAMB IBASS and institution requirements.

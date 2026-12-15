@@ -352,7 +352,7 @@ const lifeQuestQuestions = [
 let currentQuestion = 0;
 let questScore = 0;
 let questionAnswered = false;
- loadLfunctionifeQuestQuestion() {
+ 
  
 function loadLifeQuestQuestion() {
   const q = lifeQuestQuestions[currentQuestion];

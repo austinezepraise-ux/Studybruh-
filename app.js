@@ -443,6 +443,138 @@ $("nextQuestion").addEventListener("click", () => {
   }
 });
 
+const matterQuestQuestions = [
+  {
+    question: "Which statement best defines matter?",
+    options: [
+      "Anything that produces light",
+      "Anything that has mass and occupies space",
+      "Anything that can be seen",
+      "Anything that produces heat"
+    ],
+    answer: "Anything that has mass and occupies space",
+    explanation: "Matter is anything that has mass and occupies space. Air is matter even though it is usually invisible."
+  },
+  {
+    question: "Which property is characteristic of a solid?",
+    options: [
+      "It has no fixed volume",
+      "It fills every available space",
+      "It has a fixed shape and fixed volume",
+      "Its particles move freely everywhere"
+    ],
+    answer: "It has a fixed shape and fixed volume",
+    explanation: "Solid particles are closely packed and vibrate about fixed positions, giving solids a definite shape and volume."
+  },
+  {
+    question: "How are particles arranged in a gas?",
+    options: [
+      "Closely packed in fixed positions",
+      "Closely packed but able to slide",
+      "Far apart and moving freely",
+      "Completely motionless"
+    ],
+    answer: "Far apart and moving freely",
+    explanation: "Gas particles are widely spaced and move randomly in all directions. This allows gases to spread and fill their containers."
+  },
+  {
+    question: "What is the main difference between evaporation and boiling?",
+    options: [
+      "Evaporation occurs only in solids",
+      "Boiling occurs only at the surface",
+      "Evaporation occurs at the surface, while boiling occurs throughout the liquid",
+      "There is no difference"
+    ],
+    answer: "Evaporation occurs at the surface, while boiling occurs throughout the liquid",
+    explanation: "Evaporation can occur at temperatures below the boiling point. Boiling occurs throughout the liquid at its boiling point for a given pressure."
+  },
+  {
+    question: "Which process changes a solid directly into a gas?",
+    options: [
+      "Condensation",
+      "Freezing",
+      "Melting",
+      "Sublimation"
+    ],
+    answer: "Sublimation",
+    explanation: "Sublimation is the direct change from solid to gas without passing through the liquid state. Iodine is a familiar example."
+  }
+];
+
+let chemistryCurrentQuestion = 0;
+let chemistryQuestScore = 0;
+let chemistryQuestionAnswered = false;
+
+function loadMatterQuestQuestion() {
+  const q = matterQuestQuestions[chemistryCurrentQuestion];
+
+  chemistryQuestionAnswered = false;
+
+  $("chemistryQuestionNumber").textContent =
+    `QUESTION ${chemistryCurrentQuestion + 1} OF ${matterQuestQuestions.length}`;
+
+  $("chemistryQuestionText").textContent = q.question;
+
+  $("chemistryQuestionProgress").style.width =
+    `${(chemistryCurrentQuestion / matterQuestQuestions.length) * 100}%`;
+
+  $("chemistryAnswerFeedback").textContent = "";
+  $("nextChemistryQuestion").classList.add("hidden");
+  $("chemistryAnswerOptions").innerHTML = "";
+
+  q.options.forEach(option => {
+    const button = document.createElement("button");
+
+    button.className = "primary-button";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      if (chemistryQuestionAnswered) return;
+
+      chemistryQuestionAnswered = true;
+
+      if (option === q.answer) {
+        chemistryQuestScore += 1;
+        $("chemistryAnswerFeedback").textContent = "Correct! +20 XP ⭐";
+      } else {
+        $("chemistryAnswerFeedback").textContent =
+          `Not quite. Correct answer: ${q.answer}`;
+      }
+
+      $("chemistryAnswerFeedback").textContent +=
+        "\n" + q.explanation;
+
+      $("chemistryQuestionProgress").style.width =
+        `${((chemistryCurrentQuestion + 1) / matterQuestQuestions.length) * 100}%`;
+
+      $("nextChemistryQuestion").classList.remove("hidden");
+    });
+
+    $("chemistryAnswerOptions").appendChild(button);
+  });
+}
+
+$("nextChemistryQuestion").addEventListener("click", () => {
+  chemistryCurrentQuestion++;
+
+  if (chemistryCurrentQuestion < matterQuestQuestions.length) {
+    loadMatterQuestQuestion();
+  } else {
+    $("chemistryQuestionNumber").textContent = "QUEST COMPLETE! 🏆";
+
+    $("chemistryQuestionText").textContent =
+      `You scored ${chemistryQuestScore} out of ${matterQuestQuestions.length}!`;
+
+    $("chemistryAnswerOptions").innerHTML = "";
+
+    $("chemistryAnswerFeedback").textContent =
+      `You earned ${chemistryQuestScore * 20} XP! ⭐`;
+
+    $("chemistryQuestionProgress").style.width = "100%";
+    $("nextChemistryQuestion").classList.add("hidden");
+  }
+});
+
 
 
 // Stream selection is a planning aid, not an official admission eligibility checker.

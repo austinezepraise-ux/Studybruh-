@@ -111,3 +111,73 @@
     min-height: 62px;
   }
 }
+
+/* STUDYBRUH MATTER QUEST ANSWER CARDS */
+
+#chemistryChallengeScreen {
+  padding-top: 35px;
+}
+
+#chemistryChallengeScreen .subject-panel {
+  background:
+    radial-gradient(circle at top right, #6536b866, transparent 40%),
+    linear-gradient(145deg, #18265a, #101735);
+  border: 2px solid #7765ff88;
+  box-shadow: 0 0 35px #704dff25;
+  padding: 25px;
+}
+
+#chemistryChallengeScreen #chemistryQuestionNumber {
+  color: #75eaff;
+  font-size: 17px;
+}
+
+#chemistryChallengeScreen #chemistryQuestionText {
+  font-size: 23px;
+  line-height: 1.4;
+  margin: 25px 0;
+}
+
+#chemistryChallengeScreen .progress-track {
+  height: 12px;
+  background: #ffffff20;
+  border: 1px solid #ffffff20;
+}
+
+#chemistryAnswerOptions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+#chemistryAnswerOptions .primary-button {
+  min-height: 75px;
+  border: 2px solid #ffffff30;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #5545c9, #287bb9);
+  color: white;
+  font-size: 12px;
+  letter-spacing: .3px;
+  box-shadow: 0 6px 0 #171b52;
+  transition: .2s;
+}
+
+#chemistryAnswerOptions .primary-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #171b52;
+}
+
+#chemistryAnswerFeedback {
+  white-space: pre-line;
+  line-height: 1.7;
+  color: #a9efff;
+  font-size: 13px;
+  margin: 18px 0;
+}
+
+@media(max-width:540px) {
+  #chemistryAnswerOptions {
+    grid-template-columns: 1fr;
+  }
+}

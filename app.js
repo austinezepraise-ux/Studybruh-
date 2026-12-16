@@ -282,6 +282,9 @@ $("backToDashboard").addEventListener("click", () => {
 $("backFromChemistry").addEventListener("click", () => {
   show("dashboardScreen");
 });
+$("backToChemistryTopics").addEventListener("click", () => {
+  show("chemistryScreen");
+});
 $("backToTopics").addEventListener("click", () => {
   show("lessonScreen");
 });

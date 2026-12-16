@@ -316,7 +316,9 @@ document.querySelectorAll("[data-chemistry-topic]").forEach(btn => {
     }
   });
 });
-
+$("startChemistryQuest").addEventListener("click", () => {
+  show("chemistryChallengeScreen");
+});
 $("editPlan").addEventListener("click", () => {
   setupStage = selectedExam === "WAEC" ? "waec" :
     selectedJambStream ? "jambSubjects" : "jambStream";

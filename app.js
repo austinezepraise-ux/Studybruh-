@@ -100,7 +100,7 @@ function show(id) {
 
 document.querySelectorAll(".exam-card").forEach(btn => {
   btn.addEventListener("click", () => {
-    alert("EXAM BUTTON CLICK DETECTED!");
+    
     selectedExam = btn.dataset.exam;
     selectedJambStream = "";
     selectedJambSubjects = [];

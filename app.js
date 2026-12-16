@@ -305,6 +305,17 @@ document.querySelectorAll("[data-topic]").forEach(btn => {
     }
   });
 });
+
+document.querySelectorAll("[data-chemistry-topic]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (btn.dataset.chemistryTopic === "matter") {
+      show("chemistryTopicScreen");
+    } else {
+      alert("This Chemistry topic is coming soon!");
+    }
+  });
+});
+
 $("editPlan").addEventListener("click", () => {
   setupStage = selectedExam === "WAEC" ? "waec" :
     selectedJambStream ? "jambSubjects" : "jambStream";

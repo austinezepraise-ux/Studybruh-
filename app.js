@@ -275,6 +275,9 @@ function renderDashboard() {
 $("backToDashboard").addEventListener("click", () => {
   show("dashboardScreen");
 });
+$("backFromChemistry").addEventListener("click", () => {
+  show("dashboardScreen");
+});
 $("backToTopics").addEventListener("click", () => {
   show("lessonScreen");
 });

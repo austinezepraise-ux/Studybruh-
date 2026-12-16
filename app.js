@@ -263,9 +263,11 @@ function renderDashboard() {
   document.querySelectorAll("#worldGrid .world-card").forEach(btn =>
   btn.addEventListener("click", () => {
     if (btn.dataset.world === "Biology") {
-      show("lessonScreen");
-    } else {
-      alert(`${btn.dataset.world} World is coming soon!`);
+  show("lessonScreen");
+} else if (btn.dataset.world === "Chemistry") {
+  show("chemistryScreen");
+} else {
+  alert(`${btn.dataset.world} World is coming soon!`);
     }
   })
 );

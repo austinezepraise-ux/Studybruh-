@@ -309,12 +309,13 @@ document.querySelectorAll("[data-topic]").forEach(btn => {
 });
 
 document.querySelectorAll("[data-chemistry-topic]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (btn.dataset.chemistryTopic === "matter") {
-      show("chemistryTopicScreen");
-    } else {
-      alert("This Chemistry topic is coming soon!");
-    }
+if (btn.dataset.chemistryTopic === "matter") {
+  show("chemistryTopicScreen");
+} else if (btn.dataset.chemistryTopic === "atoms") {
+  show("atomicStructureScreen");
+} else {
+  alert("This Chemistry topic is coming soon!");
+}
   });
 });
 $("startChemistryQuest").addEventListener("click", () => {

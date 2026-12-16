@@ -317,6 +317,9 @@ document.querySelectorAll("[data-chemistry-topic]").forEach(btn => {
   });
 });
 $("startChemistryQuest").addEventListener("click", () => {
+  chemistryCurrentQuestion = 0;
+  chemistryQuestScore = 0;
+  loadMatterQuestQuestion();
   show("chemistryChallengeScreen");
 });
 $("editPlan").addEventListener("click", () => {

@@ -574,18 +574,40 @@ $("nextChemistryQuestion").addEventListener("click", () => {
   if (chemistryCurrentQuestion < matterQuestQuestions.length) {
     loadMatterQuestQuestion();
   } else {
-    $("chemistryQuestionNumber").textContent = "QUEST COMPLETE! 🏆";
+    
+$("chemistryQuestionText").textContent =
+  chemistryQuestScore === 5
+    ? "LEGENDARY PERFORMANCE! 🌟"
+    : chemistryQuestScore >= 3
+      ? "MISSION ACCOMPLISHED! 🚀"
+      : "KEEP TRAINING, EXPLORER! 💪";
 
-    $("chemistryQuestionText").textContent =
-      `You scored ${chemistryQuestScore} out of ${matterQuestQuestions.length}!`;
+$("chemistryAnswerOptions").innerHTML = "";
 
-    $("chemistryAnswerOptions").innerHTML = "";
+$("chemistryAnswerFeedback").textContent =
+  `🏆 FINAL SCORE: ${chemistryQuestScore}/5\n` +
+  `⭐ XP EARNED: ${chemistryQuestScore * 20}\n\n` +
+  (chemistryQuestScore === 5
+    ? "Perfect score! You've mastered Matter and Its Nature!"
+    : chemistryQuestScore >= 3
+      ? "Great effort! Review your mistakes and keep growing."
+      : "Don't give up! Revisit the lesson and try again.");
 
-    $("chemistryAnswerFeedback").textContent =
-      `You earned ${chemistryQuestScore * 20} XP! ⭐`;
+$("chemistryQuestionProgress").style.width = "100%";
+$("nextChemistryQuestion").classList.add("hidden");
 
-    $("chemistryQuestionProgress").style.width = "100%";
-    $("nextChemistryQuestion").classList.add("hidden");
+const replayButton = document.createElement("button");
+replayButton.className = "primary-button";
+replayButton.textContent = "🔄 PLAY AGAIN";
+
+replayButton.addEventListener("click", () => {
+  chemistryCurrentQuestion = 0;
+  chemistryQuestScore = 0;
+  loadMatterQuestQuestion();
+});
+
+$("chemistryAnswerOptions").appendChild(replayButton);
+
   }
 });
 

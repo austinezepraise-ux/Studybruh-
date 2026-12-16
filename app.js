@@ -535,6 +535,11 @@ function loadMatterQuestQuestion() {
       if (chemistryQuestionAnswered) return;
 
       chemistryQuestionAnswered = true;
+      $("chemistryAnswerOptions")
+  .querySelectorAll("button")
+  .forEach(optionButton => {
+    optionButton.disabled = true;
+  });
 
        
 if (option === q.answer) {

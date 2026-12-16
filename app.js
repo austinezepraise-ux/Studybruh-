@@ -536,13 +536,19 @@ function loadMatterQuestQuestion() {
 
       chemistryQuestionAnswered = true;
 
-      if (option === q.answer) {
-        chemistryQuestScore += 1;
-        $("chemistryAnswerFeedback").textContent = "Correct! +20 XP ⭐";
-      } else {
-        $("chemistryAnswerFeedback").textContent =
-          `Not quite. Correct answer: ${q.answer}`;
-      }
+       
+if (option === q.answer) {
+  chemistryQuestScore += 1;
+  button.style.background = "linear-gradient(135deg, #16c784, #087f5b)";
+  button.style.borderColor = "#65ffbd";
+  $("chemistryAnswerFeedback").textContent = "CORRECT! +20 XP ⭐";
+} else {
+  button.style.background = "linear-gradient(135deg, #e84b65, #9e2448)";
+  button.style.borderColor = "#ff9aaa";
+  $("chemistryAnswerFeedback").textContent =
+    `NOT QUITE! Correct answer: ${q.answer}`;
+}
+      
 
       $("chemistryAnswerFeedback").textContent +=
         "\n" + q.explanation;

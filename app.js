@@ -325,11 +325,14 @@ document.querySelectorAll("[data-chemistry-topic]").forEach(btn => {
 });
 
 $("startChemistryQuest").addEventListener("click", () => {
+$("startChemistryQuest").addEventListener("click", () => {
   chemistryCurrentQuestion = 0;
   chemistryQuestScore = 0;
   loadMatterQuestQuestion();
   show("chemistryChallengeScreen");
-  $("startAtomicQuest").addEventListener("click", () => {
+});
+
+$("startAtomicQuest").addEventListener("click", () => {
   atomicCurrentQuestion = 0;
   atomicQuestScore = 0;
   loadAtomicQuestQuestion();

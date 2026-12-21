@@ -325,7 +325,6 @@ document.querySelectorAll("[data-chemistry-topic]").forEach(btn => {
 });
 
 $("startChemistryQuest").addEventListener("click", () => {
-$("startChemistryQuest").addEventListener("click", () => {
   chemistryCurrentQuestion = 0;
   chemistryQuestScore = 0;
   loadMatterQuestQuestion();

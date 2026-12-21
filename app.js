@@ -90,6 +90,7 @@ function show(id) {
     "chemistryTopicScreen",
     "atomicStructureScreen",
     "chemistryChallengeScreen",
+    "atomicChallengeScreen",
     "topicScreen",
     "missionScreen",
     "challengeScreen"

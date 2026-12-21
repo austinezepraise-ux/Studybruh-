@@ -623,8 +623,165 @@ $("chemistryAnswerOptions").appendChild(replayButton);
 
   }
 });
+  
+const atomicQuestQuestions = [
+  {
+    question: "What is an atom?",
+    options: [
+      "The smallest particle of an element that retains its chemical properties",
+      "A mixture of different elements",
+      "A type of compound",
+      "A negatively charged particle"
+    ],
+    answer: "The smallest particle of an element that retains its chemical properties",
+    explanation: "An atom is the basic unit of an element that retains its chemical identity."
+  },
+  {
+    question: "Which part of an atom contains protons and neutrons?",
+    options: [
+      "Electron shell",
+      "Nucleus",
+      "Outer space",
+      "Energy level"
+    ],
+    answer: "Nucleus",
+    explanation: "The nucleus is the tiny, dense central region containing protons and neutrons."
+  },
+  {
+    question: "What is the electrical charge of an electron?",
+    options: [
+      "Positive",
+      "Neutral",
+      "Negative",
+      "Both positive and negative"
+    ],
+    answer: "Negative",
+    explanation: "Electrons carry a negative electrical charge."
+  },
+  {
+    question: "What determines the atomic number of an element?",
+    options: [
+      "Number of neutrons",
+      "Number of protons",
+      "Number of electron shells",
+      "Total number of particles"
+    ],
+    answer: "Number of protons",
+    explanation: "The atomic number is the number of protons in the nucleus."
+  },
+  {
+    question: "What are isotopes?",
+    options: [
+      "Atoms with different numbers of protons",
+      "Atoms with the same number of protons but different numbers of neutrons",
+      "Atoms with no electrons",
+      "Atoms belonging to different elements"
+    ],
+    answer: "Atoms with the same number of protons but different numbers of neutrons",
+    explanation: "Isotopes are atoms of the same element with equal proton numbers but different neutron numbers."
+  }
+];
+let atomicCurrentQuestion = 0;
+let atomicQuestScore = 0;
+let atomicQuestionAnswered = false;
+function loadAtomicQuestQuestion() {
+  const q = atomicQuestQuestions[atomicCurrentQuestion];
 
+  atomicQuestionAnswered = false;
 
+  $("atomicQuestionNumber").textContent =
+    `QUESTION ${atomicCurrentQuestion + 1} OF ${atomicQuestQuestions.length}`;
+
+  $("atomicQuestionText").textContent = q.question;
+
+  $("atomicQuestionProgress").style.width =
+    `${(atomicCurrentQuestion / atomicQuestQuestions.length) * 100}%`;
+
+  $("atomicAnswerFeedback").textContent = "";
+  $("nextAtomicQuestion").classList.add("hidden");
+  $("atomicAnswerOptions").innerHTML = "";
+
+  q.options.forEach(option => {
+    const button = document.createElement("button");
+
+    button.className = "primary-button";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      if (atomicQuestionAnswered) return;
+
+      atomicQuestionAnswered = true;
+
+      $("atomicAnswerOptions")
+        .querySelectorAll("button")
+        .forEach(optionButton => {
+          optionButton.disabled = true;
+        });
+
+      if (option === q.answer) {
+        atomicQuestScore += 1;
+        button.style.background = "linear-gradient(135deg, #16c784, #087f5b)";
+        button.style.borderColor = "#65ffbd";
+        $("atomicAnswerFeedback").textContent = "CORRECT! +20 XP ⭐";
+      } else {
+        button.style.background = "linear-gradient(135deg, #e84b65, #9e2448)";
+        button.style.borderColor = "#ff9aaa";
+        $("atomicAnswerFeedback").textContent =
+          `NOT QUITE! Correct answer: ${q.answer}`;
+      }
+
+      $("atomicAnswerFeedback").textContent +=
+        "\n" + q.explanation;
+
+      $("atomicQuestionProgress").style.width =
+        `${((atomicCurrentQuestion + 1) / atomicQuestQuestions.length) * 100}%`;
+
+      $("nextAtomicQuestion").classList.remove("hidden");
+    });
+
+    $("atomicAnswerOptions").appendChild(button);
+  });
+}
+$("nextAtomicQuestion").addEventListener("click", () => {
+  atomicCurrentQuestion++;
+
+  if (atomicCurrentQuestion < atomicQuestQuestions.length) {
+    loadAtomicQuestQuestion();
+  } else {
+    $("atomicQuestionText").textContent =
+      atomicQuestScore === 5
+        ? "LEGENDARY PERFORMANCE! 🌟"
+        : atomicQuestScore >= 3
+          ? "MISSION ACCOMPLISHED! 🚀"
+          : "KEEP TRAINING, EXPLORER! 💪";
+
+    $("atomicAnswerOptions").innerHTML = "";
+
+    $("atomicAnswerFeedback").textContent =
+      `🏆 FINAL SCORE: ${atomicQuestScore}/5\n` +
+      `⭐ XP EARNED: ${atomicQuestScore * 20}\n\n` +
+      (atomicQuestScore === 5
+        ? "Perfect score! You've mastered Atomic Structure!"
+        : atomicQuestScore >= 3
+          ? "Great effort! Review your mistakes and keep growing."
+          : "Don't give up! Revisit the lesson and try again.");
+
+    $("atomicQuestionProgress").style.width = "100%";
+    $("nextAtomicQuestion").classList.add("hidden");
+
+    const replayButton = document.createElement("button");
+    replayButton.className = "primary-button";
+    replayButton.textContent = "🔄 PLAY AGAIN";
+
+    replayButton.addEventListener("click", () => {
+      atomicCurrentQuestion = 0;
+      atomicQuestScore = 0;
+      loadAtomicQuestQuestion();
+    });
+
+    $("atomicAnswerOptions").appendChild(replayButton);
+  }
+});
 
 // Stream selection is a planning aid, not an official admission eligibility checker.
 // Students should verify subject combinations using current JAMB IBASS and institution requirements.

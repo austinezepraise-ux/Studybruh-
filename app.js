@@ -328,6 +328,11 @@ $("startChemistryQuest").addEventListener("click", () => {
   chemistryQuestScore = 0;
   loadMatterQuestQuestion();
   show("chemistryChallengeScreen");
+  $("startAtomicQuest").addEventListener("click", () => {
+  atomicCurrentQuestion = 0;
+  atomicQuestScore = 0;
+  loadAtomicQuestQuestion();
+  show("atomicChallengeScreen");
 });
 $("editPlan").addEventListener("click", () => {
   setupStage = selectedExam === "WAEC" ? "waec" :
